@@ -1,0 +1,1 @@
+window.bookingLink="https://t.me/OknoBarberDemoBot";window.shopLink="https://t.me/FormWearDemoBot";

@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070707"><title>Портфолио — сайты и боты</title>
+<link rel="preload" href="covers.png" as="image"><style>
+*{box-sizing:border-box}html{background:#070707;color-scheme:dark}body{max-width:1450px;margin:auto;padding:0 5vw;color:#eee;font:16px Arial,sans-serif}
+header,footer,.row,.intro,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{padding:24px 0;border-bottom:1px solid #333;font-size:14px}
+header strong{display:flex;gap:11px;align-items:center;letter-spacing:-.6px;font-size:19px}
+.logo{width:37px;height:24px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,white 0 7px,transparent 7px 11px);margin-left:5px}
+.intro{align-items:flex-end;margin:54px 0 42px}
+h1{font:normal clamp(68px,11vw,162px)/.87 Georgia,serif;letter-spacing:-.035em;margin:0 0 0 -.03em}
+nav{gap:25px}button,select{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+nav button{padding:8px 0;color:#969696;border-bottom:1px solid transparent}nav button[aria-pressed=true],nav button:hover{color:white;border-color:white}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 24px}main a{text-align:left;text-decoration:none}
+figure{margin:0;overflow:hidden;background:#171717}
+svg{display:block;width:100%}main svg{transition:transform .65s cubic-bezier(.2,.7,.2,1)}main a:hover svg{transform:scale(1.045)}
+main .row{margin:17px 0 6px;font-size:clamp(20px,2.1vw,30px);letter-spacing:-.045em}main small{font-size:15px;color:#a6a6a6}
+footer{margin-top:60px;border-top:1px solid #333;color:#aaa;border-bottom:none}a{color:inherit}
+dialog{background:#101010;color:#eee;border:1px solid #383838;width:min(510px,95vw);padding:22px;max-height:92dvh}
+dialog::backdrop{background:#000c}dialog .row{margin-bottom:14px}dialog svg{max-height:195px;width:auto;max-width:100%;margin:auto}
+dialog button,select{padding:11px 15px;border:1px solid #525252;background:#191919;margin:3px 4px 3px 0}
+dialog button:hover,.solid{background:#eee;color:#080808}h2{font-size:30px;font-weight:400;letter-spacing:-1.3px;margin:20px 0 12px}
+p,details{line-height:1.55;color:#bbb}summary{cursor:pointer;color:white;padding:10px 0;border-top:1px solid #444}label{display:block;margin:10px 0}output{display:block;margin-top:18px;border-top:1px solid #444;padding-top:16px}.bubble{padding:16px;background:#282828;margin-bottom:12px;border-radius:16px 16px 16px 0}#basket{margin-top:12px}
+@media(max-width:680px){main{grid-template-columns:1fr;gap:32px}.intro{display:block;margin:36px 0 22px}nav{justify-content:flex-start;margin-top:25px}header{font-size:12px}header strong{font-size:16px}footer{font-size:12px}dialog{padding:15px}}
+@media(prefers-reduced-motion:reduce){main svg{transition:none}}
+svg{background-image:url(covers.png);background-size:202% 202%;background-repeat:no-repeat;aspect-ratio:3/2} dialog svg{width:min(100%,292px)}.apparel{aspect-ratio:3/2;background:url(apparel.png) center 56%/cover}main a[aria-disabled=true]{cursor:default}main a[aria-disabled=true]:hover svg{transform:none}</style>
+<header><strong><span class="logo"></span>Портфолио</strong><span>Веб-разработка</span></header>
+<div class="intro"><h1>Работы</h1><nav aria-label="Фильтр проектов"></nav></div>
+<main><a href="form.html"><figure><svg aria-hidden="true" viewBox="0 0 756 504" style="background-position:0% 0%"></svg></figure><span class="row">FORM<span>↗</span></span><small>Магазин одежды · Открыть сайт</small></a><a href="echo.html"><figure><svg aria-hidden="true" viewBox="0 0 756 504" style="background-position:100% 0%"></svg></figure><span class="row">Студия «Эхо»<span>↗</span></span><small>Студия звукозаписи · Открыть сайт</small></a><a href="sloy.html"><figure><svg aria-hidden="true" viewBox="0 0 756 504" style="background-position:0% 100%"></svg></figure><span class="row">Слой<span>↗</span></span><small>Онлайн-курс по веб-дизайну · Открыть сайт</small></a><a href="https://t.me/OknoBarberDemoBot"><figure><svg aria-hidden="true" viewBox="0 0 756 504" style="background-position:100% 100%"></svg></figure><span class="row">Окно<span>↗</span></span><small>Бот для записи · Открыть в Telegram</small></a><a href="https://t.me/FormWearDemoBot"><figure><div class="apparel"></div></figure><span class="row">FORM / Магазин<span>↗</span></span><small>Telegram-бот с корзиной · Открыть в Telegram</small></a></main>
+<footer>Учебные и демонстрационные проекты<a href="#">Наверх ↑</a></footer>
+
+<script src="telegram.js"></script><script>
+const $=s=>document.querySelector(s),box=$('dialog'),panel=$('#panel'),out=$('output'),repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const projects=[['FORM','Магазин одежды'],['Студия «Эхо»','Студия звукозаписи'],['Слой','Онлайн-курс по веб-дизайну'],['Окно','Бот для записи'],['FORM / Магазин','Telegram-бот с корзиной']];
+function art(i){if(i===4)return '<div class="apparel"></div>';return `<svg aria-hidden="true" viewBox="0 0 756 504" style="background-position:${i%2*100}% ${i>1?100:0}%"></svg>`}function filter(n){
+$('nav').innerHTML=['Все','Сайты','Боты'].map((t,j)=>'<button aria-pressed="'+(n===j)+'" onclick="filter('+j+')">'+t+'</button>').join('');
+$('main').innerHTML=projects.map(([name,desc],i)=>{
+if(n&&n!==(i>=3?2:1))return '';
+const url=['form.html','echo.html','sloy.html',window.bookingLink,window.shopLink][i];
+return '<a '+(url?'href="'+url+'"':'aria-disabled="true"')+'><figure>'+art(i)+'</figure><span class="row">'+name+(url?'<span>↗</span>':'')+'</span><small>'+desc+' · '+(!url?'Готовится к запуску':i>=3?'Открыть в Telegram':'Открыть сайт')+'</small></a>'}).join('')}
+filter(0)</script></html>
